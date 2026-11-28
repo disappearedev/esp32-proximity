@@ -1,0 +1,52 @@
+# .github/workflows/build_apk.yml
+# GitHub Actions / Android APK Builder / Flutter 3.x
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch: # Permite ejecutar el build manualmente con un clic en GitHub
+
+jobs:
+  build:
+    name: Compilar APK Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Configurar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+          cache: true
+
+      - name: Descargar dependencias de Flutter
+        run: flutter pub get
+
+      - name: Compilar APK Release
+        run: flutter build apk --release --no-tree-shake-icons
+
+      - name: Subir APK como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sensor-Proximidad-ESP32-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
