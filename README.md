@@ -67,7 +67,7 @@ git commit -m "ESP32 Proximity: Firmware y App Flutter con CI/CD"
 git branch -M main
 
 # 3. Vincular con tu repositorio de GitHub (reemplaza TU_USUARIO y TU_REPO)
-git remote add origin https://github.com/TU_USUARIO/esp32-proximity.git
+git remote add origin https://github.com/disappearedev/esp32-proximity.git
 
 # 4. Subir los archivos
 git push -u origin main
